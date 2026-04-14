@@ -1,0 +1,20 @@
+# OS files
+.DS_Store
+
+# Development
+.claude/
+
+# Large binary files not needed for web
+*.pptx
+*.pdf
+
+# Exported slide images (not needed for web)
+slide-*.jpg
+slides/
+stash/
+
+# Node modules (if any)
+node_modules/
+
+# Logs
+*.log

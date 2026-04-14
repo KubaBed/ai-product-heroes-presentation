@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jak stracić przyjaciół i zaoszczędzić 35 000 PLN — Jakub Bednarz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+
+<style>
+/* ===========================
+   TOKENS
+=========================== */
+:root {
+  --bg:     #141313;
+  --white:  #FAFBFD;
+  --gray:   #DDDDDD;
+  --gray2:  #F4F4F4;
+  --green:  #3DFFD0;
+  --green2: #1AA880;
+  --red:    #FF6B6B;
+  --dim:    rgba(250,251,253,0.35);
+  
+  /* Motion tokens */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-dramatic: 800ms;
+}
+
+/* ===========================
+   REVEAL OVERRIDES
+=========================== */
+body { background: var(--bg) !important; margin: 0; }
+
+.reveal {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  top: 0 !important;
+  height: 1080px;
+  width:  1920px;
+  padding: 0;
+  margin:  0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--bg);
+}
+
+.reveal h1, .reveal h2, .reveal h3, .reveal p,
+.reveal ul, .reveal li {
+  margin: 0;
+  padding: 0;
+}
+
+/* ===========================
+   HEADER (inner slides)
+=========================== */
+.slide-header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  padding: 0 102px;
+  border-bottom: 1px solid rgba(250,251,253,0.07);
+  z-index: 10;
+}
+
+/* BRAVE AI COMMUNITY badge */
+.brave-badge {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--white);
+  height: 44px;
+  flex-shrink: 0;
+}
+.brave-badge .b1 {
+  padding: 0 14px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  border-right: 1.5px solid var(--white);
+  display: flex;
+  align-items: center;
+}
+.brave-badge .b2 {
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+}
+
+.slide-header .sub {
+  flex: 1;
+  font-size: 21px;
+  color: var(--gray);
+  margin-left: 42px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* AI_Product Heroes logo (right) */
+.aiph {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+.aiph-text {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--white);
+}
+
+/* ===========================
+   CONTENT AREA
+=========================== */
+.content {
+  position: absolute;
+  top: 110px;
+  left: 0; right: 0; bottom: 0;
+  padding: 60px 102px 60px 102px;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   TYPOGRAPHY HELPERS
+=========================== */
+.num {
+  font-size: 200px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.num.accent { color: var(--green); }
+
+.label-tag {
+  display: inline-block;
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray);
+  border: 1px solid rgba(250,251,253,0.22);
+  padding: 6px 18px;
+  margin-bottom: 28px;
+}
+.label-tag.g {
+  color: var(--green);
+  border-color: rgba(61,255,208,0.4);
+}
+
+/* ===========================
+    BULLET LIST
+=========================== */
+.blist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.blist li {
+  font-size: 34px;
+  color: var(--gray);
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(250,251,253,0.08);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  line-height: 1.3;
+  transition: color var(--duration-fast) var(--ease-out-quart),
+              transform var(--duration-fast) var(--ease-out-quart),
+              padding-left var(--duration-fast) var(--ease-out-quart);
+  will-change: color, transform;
+}
+.blist li:hover {
+  color: var(--white);
+  transform: translateX(8px);
+  padding-left: 8px;
+}
+.blist li:last-child { border-bottom: none; }
+.blist .ico { font-size: 28px; flex-shrink: 0; transition: transform var(--duration-fast) var(--ease-out-quart); }
+.blist li:hover .ico { transform: scale(1.2); }
+
+/* ===========================
+   VERTICAL CARD (Figma template)
+=========================== */
+.vcard {
+  border: 1px solid var(--gray);
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  transition: transform var(--duration-normal) var(--ease-out-quart),
+              box-shadow var(--duration-normal) var(--ease-out-quart);
+  will-change: transform, box-shadow;
+}
+.vcard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(61,255,208,0.15),
+              0 8px 16px rgba(0,0,0,0.3);
+}
+.vcard.highlight {
+  background: radial-gradient(ellipse 90% 65% at 50% 25%,
+    #3DFFD0 0%, #1AA880 22%, rgba(20,19,19,0.8) 60%, #141313 100%);
+  border-color: rgba(61,255,208,0.6);
+}
+.vcard.highlight:hover {
+  box-shadow: 0 24px 48px rgba(61,255,208,0.25),
+              0 12px 24px rgba(0,0,0,0.4);
+}
+
+/* QR Code hover animation */
+.qr-container {
+  transition: transform var(--duration-normal) var(--ease-out-quart),
+              filter var(--duration-normal) var(--ease-out-quart);
+  will-change: transform, filter;
+}
+.qr-container:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 20px rgba(61,255,208,0.4));
+}
+
+/* Big number entrance animation */
+.big-number {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  animation: bigNumberEnter var(--duration-slow) var(--ease-out-quart) forwards;
+  animation-delay: 200ms;
+}
+@keyframes bigNumberEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mockup crossfade transition */
+.mockup-transition {
+  transition: opacity var(--duration-slow) var(--ease-out-quart),
+              transform var(--duration-slow) var(--ease-out-quart);
+  will-change: opacity, transform;
+}
+.mockup-transition.visible {
+  opacity: 1 !important;
+  transform: scale(1);
+}
+.mockup-transition:not(.visible) {
+  transform: scale(0.98);
+}
+.vcard .vc-foot {
+  padding: 32px 32px 40px 32px;
+}
+.vcard .vc-title {
+  font-size: 40px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 14px;
+  line-height: 1.1;
+}
+.vcard.highlight .vc-title { color: #141313; }
+.vcard .vc-desc {
+  font-size: 26px;
+  color: var(--gray);
+  line-height: 1.4;
+}
+.vcard.highlight .vc-desc { color: rgba(20,19,19,0.75); }
+
+/* ===========================
+   RESOURCE LIST (slide 10)
+=========================== */
+.rlist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.rlist li {
+  font-size: 30px;
+  color: var(--white);
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(250,251,253,0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  line-height: 1.3;
+}
+.rlist li:last-child { border-bottom: none; }
+.rlist .ri { font-size: 30px; flex-shrink: 0; margin-top: 2px; }
+.rlist .rname { font-weight: 600; color: var(--white); }
+.rlist .rurl  { font-size: 21px; color: var(--green); font-weight: 400; margin-left: 10px; }
+.rlist .rdesc { font-size: 24px; color: var(--gray); margin-top: 4px; font-weight: 300; }
+
+/* ===========================
+   SCREENSHOT PLACEHOLDER
+=========================== */
+.ph {
+  border: 2px dashed rgba(250,251,253,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 20px;
+  color: rgba(250,251,253,0.3);
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   TITLE / CLOSING SLIDES
+=========================== */
+.title-left {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 756px;
+  background: #cdd6db;
+  overflow: hidden;
+}
+.title-left img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.title-right {
+  position: absolute;
+  left: 756px; top: 0; right: 0; bottom: 0;
+  background: var(--bg);
+  padding: 72px 80px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ===========================
+   FRAGMENT TRANSITIONS
+=========================== */
+.reveal .fragment {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.reveal .fragment.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===========================
+   UTILITIES
+=========================== */
+.green  { color: var(--green); }
+.gray   { color: var(--gray); }
+.dim    { color: var(--dim); }
+.red    { color: var(--red); }
+.bold   { font-weight: 600; }
+.mono   { font-family: monospace; }
+
+/* Chat message cards */
+.chat-card {
+  flex: 1;
+  border: 1px solid rgba(250,251,253,0.12);
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(250,251,253,0.03);
+}
+.chat-card.warn { border-color: rgba(255,200,0,0.3);  background: rgba(255,200,0,0.03); }
+.chat-card.danger{ border-color: rgba(255,60,60,0.35); background: rgba(255,60,60,0.05); }
+
+.chat-card .chat-label {
+  padding: 14px 20px;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(250,251,253,0.08);
+  color: var(--gray);
+}
+.chat-card.warn   .chat-label { color: #FFD700; border-color: rgba(255,200,0,0.15); }
+.chat-card.danger .chat-label { color: var(--red); border-color: rgba(255,60,60,0.15); }
+
+.chat-card .chat-body { padding: 20px; }
+.chat-card .chat-body img { width: 100%; border-radius: 4px; display: block; }
+
+/* Comparison panels */
+.cpanel {
+  flex: 1;
+  border: 1px solid rgba(250,251,253,0.12);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cpanel.ok { border-color: rgba(61,255,208,0.3); }
+.cpanel-label {
+  padding: 18px 28px;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(250,251,253,0.08);
+  color: var(--gray);
+}
+.cpanel.ok .cpanel-label { color: var(--green); border-color: rgba(61,255,208,0.12); }
+.cpanel-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: rgba(250,251,253,0.02);
+}
+.cpanel.ok .cpanel-body { background: rgba(61,255,208,0.03); }
+
+/* Insight box */
+.insight-box {
+  padding: 26px 36px;
+  background: rgba(61,255,208,0.06);
+  border-left: 3px solid var(--green);
+  font-size: 26px;
+  color: var(--white);
+  line-height: 1.55;
+  transition: background var(--duration-normal) var(--ease-out-quart),
+              border-left-width var(--duration-fast) var(--ease-out-quart),
+              transform var(--duration-normal) var(--ease-out-quart);
+  will-change: background, border-left-width, transform;
+}
+.insight-box:hover {
+  background: rgba(61,255,208,0.1);
+  border-left-width: 5px;
+  transform: translateX(4px);
+}
+
+/* ============================================
+   ENHANCED ANIMATIONS - Storytelling Layer
+   ============================================ */
+
+/* Title slide entrance choreography */
+.title-entrance {
+  opacity: 1;
+  transform: translateY(0);
+  animation: titleEnter var(--duration-dramatic) var(--ease-out-expo) both;
+}
+
+@keyframes titleEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title-entrance-delay-1 { animation-delay: 0ms; }
+.title-entrance-delay-2 { animation-delay: 150ms; }
+.title-entrance-delay-3 { animation-delay: 300ms; }
+.title-entrance-delay-4 { animation-delay: 450ms; }
+
+/* Photo slide-in effect */
+.photo-slide-in {
+  opacity: 1;
+  transform: translateX(0);
+  animation: photoSlideIn var(--duration-dramatic) var(--ease-out-expo) both;
+  animation-delay: 200ms;
+}
+
+@keyframes photoSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Glow pulse for accent numbers/amounts */
+.glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(61,255,208,0.3); }
+  50% { text-shadow: 0 0 40px rgba(61,255,208,0.6), 0 0 60px rgba(61,255,208,0.3); }
+}
+
+/* Stagger list animation for fragments */
+.stagger-list .fragment {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.4s var(--ease-out-quart), transform 0.4s var(--ease-out-quart);
+}
+
+.stagger-list .fragment.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Shake animation for warning/error icons */
+.shake-once {
+  animation: shake 0.5s var(--ease-out-quart) both;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+/* Wiggle animation for icons */
+.wiggle {
+  animation: wiggle 0.3s var(--ease-out-quart) both;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+/* Dramatic number entrance */
+.dramatic-number {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  animation: dramaticNumber var(--duration-dramatic) var(--ease-out-expo) both;
+}
+
+@keyframes dramaticNumber {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(40px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05) translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Card stagger entrance - visible by default, animate on load */
+.card-stagger {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: cardStagger var(--duration-slow) var(--ease-out-expo) both;
+}
+
+.card-stagger-1 { animation-delay: 0ms; }
+.card-stagger-2 { animation-delay: 100ms; }
+.card-stagger-3 { animation-delay: 200ms; }
+.card-stagger-4 { animation-delay: 300ms; }
+
+@keyframes cardStagger {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Highlight card glow */
+.highlight-glow {
+  animation: highlightGlow 3s ease-in-out infinite;
+}
+
+@keyframes highlightGlow {
+  0%, 100% { 
+    box-shadow: 0 24px 48px rgba(61,255,208,0.15), 0 12px 24px rgba(0,0,0,0.3);
+  }
+  50% { 
+    box-shadow: 0 24px 48px rgba(61,255,208,0.35), 0 12px 24px rgba(0,0,0,0.4), 0 0 40px rgba(61,255,208,0.1);
+  }
+}
+
+/* Slide-in from sides for comparison panels */
+.slide-in-left {
+  opacity: 1;
+  transform: translateX(0);
+  animation: slideInLeft var(--duration-slow) var(--ease-out-expo) both;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-right {
+  opacity: 1;
+  transform: translateX(0);
+  animation: slideInRight var(--duration-slow) var(--ease-out-expo) both;
+  animation-delay: 200ms;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Success glow for OK panels */
+.success-glow {
+  animation: successGlow 2s ease-in-out infinite;
+}
+
+@keyframes successGlow {
+  0%, 100% { 
+    box-shadow: 0 0 0 rgba(61,255,208,0);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(61,255,208,0.2), inset 0 0 30px rgba(61,255,208,0.05);
+  }
+}
+
+/* QR code subtle pulse */
+.qr-pulse {
+  animation: qrPulse 3s ease-in-out infinite;
+}
+
+@keyframes qrPulse {
+  0%, 100% { 
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(61,255,208,0));
+  }
+  50% { 
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 15px rgba(61,255,208,0.3));
+  }
+}
+
+/* Text reveal letter by letter (for key phrases) */
+.text-reveal {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  animation: textReveal var(--duration-dramatic) var(--ease-out-expo) both;
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Subtle float for decorative elements */
+.float-gentle {
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Reduced motion preference - enhanced */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .big-number, .dramatic-number, .title-entrance, .photo-slide-in, .card-stagger {
+    opacity: 1;
+    transform: none;
+  }
+  .glow-pulse, .highlight-glow, .success-glow, .qr-pulse, .float-gentle {
+    animation: none;
+  }
+}
+
+/* Reveal.js controls enhancement */
+.reveal .controls button {
+  transition: transform var(--duration-fast) var(--ease-out-quart),
+              opacity var(--duration-fast) var(--ease-out-quart);
+}
+.reveal .controls button:hover {
+  transform: scale(1.1);
+  opacity: 1;
+}
+.reveal .controls button:active {
+  transform: scale(0.95);
+}
+
+/* Print / PDF mode */
+@media print {
+  .reveal .slides section { page-break-after: always; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========================
+     REUSABLE SVG SYMBOLS
+========================= -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pixel heart (AI_Product Heroes) -->
+  <symbol id="ph" viewBox="0 0 32 32">
+    <rect x="8"  y="4"  width="4" height="4" fill="#FAFBFD"/>
+    <rect x="20" y="4"  width="4" height="4" fill="#FAFBFD"/>
+    <rect x="4"  y="8"  width="4" height="4" fill="#FAFBFD"/>
+    <rect x="8"  y="8"  width="4" height="4" fill="#FAFBFD"/>
+    <rect x="12" y="8"  width="4" height="4" fill="#FAFBFD"/>
+    <rect x="16" y="8"  width="4" height="4" fill="#FAFBFD"/>
+    <rect x="20" y="8"  width="4" height="4" fill="#FAFBFD"/>
+    <rect x="24" y="8"  width="4" height="4" fill="#FAFBFD"/>
+    <rect x="4"  y="12" width="4" height="4" fill="#FAFBFD"/>
+    <rect x="8"  y="12" width="4" height="4" fill="#FAFBFD"/>
+    <rect x="12" y="12" width="4" height="4" fill="#FAFBFD"/>
+    <rect x="16" y="12" width="4" height="4" fill="#FAFBFD"/>
+    <rect x="20" y="12" width="4" height="4" fill="#FAFBFD"/>
+    <rect x="24" y="12" width="4" height="4" fill="#FAFBFD"/>
+    <rect x="8"  y="16" width="4" height="4" fill="#FAFBFD"/>
+    <rect x="12" y="16" width="4" height="4" fill="#FAFBFD"/>
+    <rect x="16" y="16" width="4" height="4" fill="#FAFBFD"/>
+    <rect x="20" y="16" width="4" height="4" fill="#FAFBFD"/>
+    <rect x="12" y="20" width="4" height="4" fill="#FAFBFD"/>
+    <rect x="16" y="20" width="4" height="4" fill="#FAFBFD"/>
+    <rect x="14" y="24" width="4" height="4" fill="#FAFBFD"/>
+  </symbol>
+</svg>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ============================================================
+     SLAJD 1 — TYTUŁ
+============================================================ -->
+<section>
+
+  <!-- Left: photo -->
+  <div class="title-left photo-slide-in">
+    <img src="assets/jakub-photo.png" alt="Jakub Bednarz"
+         onerror="this.parentElement.style.background='#1c2830';this.style.display='none'">
+    <!-- overlay gradient at bottom -->
+    <div style="position:absolute;inset:0;background:linear-gradient(to right, transparent 70%, rgba(20,19,19,0.5) 100%);pointer-events:none;"></div>
+  </div>
+
+  <!-- Right: content -->
+  <div class="title-right">
+
+    <!-- Top: event info -->
+    <div class="title-entrance title-entrance-delay-1" style="position:absolute;top:60px;right:80px;text-align:right;display:flex;align-items:center;gap:12px;justify-content:flex-end;">
+      <div>
+        <div style="font-size:17px;color:var(--gray);letter-spacing:0.04em;margin-bottom:6px;">#2 MEETUP in Poznań</div>
+        <div class="aiph" style="justify-content:flex-end;">
+          <svg width="36" height="36"><use href="#ph"/></svg>
+          <div class="aiph-text">AI_Product<br>Heroes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main title block -->
+    <div class="title-entrance title-entrance-delay-2" style="max-width:960px;margin-top:40px;">
+      <h1 style="font-size:68px;font-weight:400;line-height:1.05;color:var(--white);margin-bottom:52px;letter-spacing:0.005em;">
+        Jak stracić przyjaciół<br>
+        i zaoszczędzić <span class="green glow-pulse">35 000 PLN</span>,<br>
+        budując aplikacje<br>z Claude i Lovable
+      </h1>
+
+      <div class="title-entrance title-entrance-delay-3" style="font-size:42px;font-weight:500;color:var(--white);margin-bottom:12px;">
+        Jakub Bednarz
+      </div>
+      <div class="title-entrance title-entrance-delay-4" style="font-size:26px;color:var(--gray);line-height:1.5;">
+        Co-Founder @ MMLC.pl &amp; Vytal Poland<br>
+        Business &amp; PM Consultant
+      </div>
+    </div>
+
+    <!-- Bottom: BRAVE badge -->
+    <div class="title-entrance title-entrance-delay-4" style="position:absolute;bottom:60px;left:80px;">
+      <div class="brave-badge"><div class="b1">BRAVE</div><div class="b2">AI Community</div></div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SLAJD 2 — 35 000 PLN (historia walidacji)
+============================================================ -->
+<section class="content-slide">
+  <div class="content" style="display:flex;align-items:center;gap:80px;">
+
+    <!-- Left: big number -->
+    <div style="flex-shrink:0;">
+      <div class="label-tag">3 lata temu · MMLC</div>
+      <div class="dramatic-number" style="font-size:200px;font-weight:700;color:var(--white);line-height:0.9;margin-bottom:16px;">35k</div>
+      <div style="font-size:48px;color:var(--gray);">PLN</div>
+      <div style="font-size:24px;color:var(--dim);margin-top:20px;line-height:1.5;">
+        Formularz do sprawozdań BDO<br>+ tygodnie z bramką płatności
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div style="width:1px;background:rgba(250,251,253,0.08);align-self:stretch;margin:20px 0;"></div>
+
+    <!-- Right: the real story in fragments -->
+    <div style="flex:1;">
+      <div style="font-size:36px;color:var(--white);margin-bottom:36px;font-weight:500;">
+        Jak do tego doszło?
+      </div>
+      <ul class="blist stagger-list">
+        <li class="fragment">
+          <span class="ico">🗣️</span>
+          <div>Zapytaliśmy klientów: <em>"Czy skorzystalibyście?"</em><br>
+          <span class="green" style="font-size:28px;font-weight:600;">Wszyscy mówili: TAK.</span></div>
+        </li>
+        <li class="fragment">
+          <span class="ico">💸</span>
+          <span>Zainwestowaliśmy 35k + tygodnie negocjacji z bramką płatności</span>
+        </li>
+        <li class="fragment">
+          <span class="ico red">☎️</span>
+          <div>Klienci... <strong>woleli zadzwonić do opiekuna.</strong><br>
+          <span style="font-size:26px;color:var(--dim);">"Bo chcę się upewnić czy to w ogóle wpisywać..."</span></div>
+        </li>
+        <li class="fragment">
+          <span class="ico red">❌</span>
+          <span>Klasyczny <strong>say/do gap</strong> — kosztował nas fortunę</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SLAJD 3 — WTEDY (2022) — Historia BDO
+============================================================ -->
+<section class="content-slide">
+  <div class="content" style="display:flex;align-items:center;gap:60px;height:calc(1080px - 110px);">
+
+    <!-- Left: label i wprowadzenie -->
+    <div style="flex-shrink:0;width:360px;">
+      <div class="label-tag" style="margin-bottom:32px;">Kiedyś (2022)</div>
+      
+      <div class="dramatic-number" style="font-size:200px;font-weight:700;color:var(--white);line-height:0.9;">35k</div>
+      <div style="font-size:48px;color:var(--gray);">PLN</div>
+      
+      <div class="insight-box fragment shake-once" style="margin-top:32px;font-size:22px;">
+        Klasyczny <strong>say/do gap</strong> — kosztował nas fortunę,<br>zanim produkt w ogóle wystartował.
+      </div>
+    </div>
+
+    <!-- Right: duży screen formularza BDO -->
+    <div style="flex:1;height:100%;display:flex;flex-direction:column;">
+      <div style="font-size:24px;color:var(--dim);margin-bottom:16px;">
+        Formularz do sprawozdań BDO + bramka płatności
+      </div>
+      <div style="flex:1;overflow:hidden;border:1px solid rgba(250,251,253,0.1);border-radius:8px;position:relative;">
+        <img src="assets/formularz-bdo.png" alt="Formularz BDO"
+             style="width:100%;height:100%;object-fit:cover;object-position:top;"
+             onerror="this.outerHTML='<div class=\'ph\' style=\'height:100%;\'>📋<br><code>assets/formularz-bdo.png</code></div>'">
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:linear-gradient(transparent,rgba(20,19,19,0.95));">
+          <span style="font-size:18px;color:var(--gray);">Przykład nadkompletnego rozwiązania, którego nikt nie użył</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SLAJD 4 — TERAZ (2026) — Historia walidacji
+============================================================ -->
+<section class="content-slide">
+  <div class="content" style="height:calc(1080px - 110px);padding:48px 80px;">
+
+    <div style="display:flex;gap:60px;height:100%;">
+
+      <!-- Left: narracja -->
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+        <div class="label-tag g" style="margin-bottom:28px;">Teraz (2026)</div>
+
+        <h2 style="font-size:48px;font-weight:400;color:var(--white);line-height:1.15;margin-bottom:24px;">
+          Matryce kompetencji w Excelu.
+        </h2>
+
+        <p style="font-size:26px;color:var(--gray);line-height:1.5;margin-bottom:32px;">
+          Nieczytelne. Nie „seksi". Dla pracowników i team liderów.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:32px;">
+          <div style="display:flex;align-items:center;gap:14px;font-size:24px;color:var(--dim);">
+            <span style="color:var(--green);font-size:28px;">✓</span>
+            <span>Prototyp w <strong class="green">2 dni</strong></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;font-size:24px;color:var(--dim);">
+            <span style="color:var(--green);font-size:28px;">✓</span>
+            <span>Ankieta → raport: „Co poprawić by awansować"</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;font-size:24px;color:var(--dim);">
+            <span style="color:var(--green);font-size:28px;">✓</span>
+            <span>Pozytywny feedback → budujemy <strong class="green">dalej</strong></span>
+          </div>
+        </div>
+
+        <div style="font-size:44px;color:var(--green);font-weight:700;">~0 PLN*</div>
+        <div style="font-size:22px;color:var(--dim);margin-top:4px;">*koszt subskrypcji + weekend</div>
+
+        <div class="insight-box" style="margin-top:28px;font-size:22px;">
+          Walidacja założenia <em>zanim</em> zaczniesz inwestować.
+        </div>
+      </div>
+
+      <!-- Right: screeny z sekwencją fragmentów -->
+      <div style="flex:1.2;display:flex;flex-direction:column;gap:20px;position:relative;height:100%;">
+        
+        <!-- Etap 1: Tylko raport z samooceny (widoczny od razu) -->
+        <div style="flex:1;border:2px solid rgba(250,251,253,0.1);border-radius:8px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);">
+          <img src="assets/mockup-wyniki.png" alt="Generowany raport dla pracownika"
+               style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform:scale(0.85);"
+               onerror="this.parentElement.style.background='rgba(250,251,253,0.05)';this.style.display='none'">
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:linear-gradient(transparent,rgba(20,19,19,0.95));">
+            <span style="font-size:18px;color:var(--white);font-weight:600;">Prototyp — generowany raport samooceny</span>
+          </div>
+        </div>
+
+        <!-- Etap 2: Dashboard zastępuje raport -->
+        <div class="fragment mockup-transition" data-fragment-index="0" style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);opacity:0;">
+          <div style="height:100%;width:100%;border:2px solid rgba(61,255,208,0.4);border-radius:8px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;padding:20px;">
+            <img src="assets/dashboard-sunset.png" alt="Dashboard pełnej aplikacji"
+                 style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform:scale(0.85);"
+                 onerror="this.parentElement.style.background='rgba(61,255,208,0.05)';this.style.display='none'">
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:linear-gradient(transparent,rgba(20,19,19,0.95));">
+              <span style="font-size:20px;color:var(--green);font-weight:600;">→ Następny krok: Dashboard pełnej aplikacji</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SLAJD 5 — STACK WEEKENDOWY
+============================================================ -->
+<section class="content-slide">
+  <div class="content" style="display:flex;flex-direction:column;gap:0;">
+
+    <div style="margin-bottom:52px;">
+      <h2 style="font-size:72px;font-weight:400;color:var(--white);letter-spacing:0.005em;">Waliduj pomysł w weekend.</h2>
+      <p style="font-size:28px;color:var(--gray);margin-top:14px;">Mój stack — od idei do działającego prototypu</p>
+    </div>
+
+    <div style="display:flex;gap:40px;flex:1;align-items:stretch;">
+
+      <!-- Card 1: Claude + Antigravity -->
+      <div class="vcard card-stagger card-stagger-1" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="padding:48px 36px 0;">
+          <div style="font-size:72px;margin-bottom:0;">🧠</div>
+        </div>
+        <div class="vc-foot">
+          <div class="vc-title" style="font-size:52px;">Claude</div>
+          <div class="vc-desc">Logika, prompty,<br>edge cases, review kodu</div>
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(250,251,253,0.12);">
+            <span style="font-size:18px;color:var(--green);font-weight:600;">+ Antigravity</span>
+            <span style="font-size:16px;color:var(--dim);display:block;margin-top:4px;">Kontekst projektowy<br>i pamięć długoterminowa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 (highlighted): Lovable / Replit / Figma -->
+      <div class="vcard highlight highlight-glow card-stagger card-stagger-2" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="padding:48px 36px 0;">
+          <div style="font-size:72px;margin-bottom:0;">🎨</div>
+        </div>
+        <div class="vc-foot">
+          <div class="vc-title" style="font-size:52px;color:var(--white);">Lovable</div>
+          <div class="vc-desc" style="color:var(--white);">Frontend, pełny stack,<br>UI w minuty</div>
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(250,251,253,0.25);">
+            <span style="font-size:16px;color:var(--white);">albo: <strong style="color:var(--green);">Replit</strong> · <strong style="color:var(--green);">Figma</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="vcard card-stagger card-stagger-3" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="padding:48px 36px 0;">
+          <div style="font-size:72px;margin-bottom:0;">🗄️</div>
+        </div>
+        <div class="vc-foot">
+          <div class="vc-title" style="font-size:52px;">Supabase</div>
+          <div class="vc-desc">Baza danych,<br>auth, storage</div>
+        </div>
+      </div>
+
+      <!-- Right: punchline -->
+      <div class="card-stagger card-stagger-4" style="flex:1.4;display:flex;flex-direction:column;justify-content:flex-end;padding-left:40px;padding-bottom:20px;">
+        <div style="font-size:52px;color:var(--white);line-height:1.1;margin-bottom:24px;">
+          Koszt startu:<br>
+          <span class="green glow-pulse" style="font-size:72px;font-weight:700;">~50 PLN</span><br>
+          <span style="font-size:32px;color:var(--gray);">miesięcznie</span>
+        </div>
+        <div style="font-size:28px;color:var(--dim);margin-top:8px;">
+          Ale jest pewien haczyk...
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SLAJD 6 — SETUP ANEGDOTY
+============================================================ -->
+<section class="content-slide">
+  <div class="content" style="display:flex;align-items:center;gap:100px;">
+
+    <!-- Left: big number -->
+    <div style="flex-shrink:0;">
+      <div class="dramatic-number" style="font-size:300px;line-height:0.85;font-weight:700;">12</div>
+      <div style="font-size:54px;color:var(--gray);margin-top:12px;">lat</div>
+    </div>
+
+    <!-- Divider -->
+    <div style="width:1px;background:rgba(250,251,253,0.08);align-self:stretch;margin:20px 0;"></div>
+
+    <!-- Right: description -->
+    <div style="flex:1;">
+      <h2 style="font-size:58px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:52px;">
+        1 czat polityczny.<br>Doroczne wybory na admina.
+      </h2>
+
+      <ul class="blist stagger-list">
+        <li class="fragment"><span class="ico green wiggle">✓</span> Zamachy stanu</li>
+        <li class="fragment"><span class="ico green wiggle">✓</span> Koalicje</li>
+        <li class="fragment"><span class="ico green wiggle">✓</span> Zdrady</li>
+        <li class="fragment">
+          <span class="ico shake-once" style="color:var(--red);">✗</span>
+          <span style="color:var(--red);">Porządne narzędzie do głosowania</span>
+        </li>
+      </ul>
+
+      <div style="margin-top:48px;padding:24px 32px;background:rgba(250,251,253,0.04);border-left:2px solid rgba(250,251,253,0.15);">
+        <p style="font-size:26px;color:var(--gray);">
+          Albo płatne, albo brak rund eliminacyjnych.<br>
+          <strong style="color:var(--white);">Powiedziałem: zrobię to sam.</strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SLAJD 7 — APLIKACJA DO GŁOSOWANIA
+============================================================ -->
+<section class="content-slide">
+  <div class="content" style="display:flex;align-items:stretch;gap:72px;">
+
+    <!-- Left: text -->
+    <div style="flex-shrink:0;width:520px;display:flex;flex-direction:column;justify-content:center;">
+      <div class="label-tag g" style="margin-bottom:32px;">Lovable · 2 godziny</div>
+      <h2 style="font-size:64px;font-weight:400;color:var(--white);line-height:1.0;margin-bottom:32px;">
+        Zbudowałem<br>to sam.
+      </h2>
+      <p style="font-size:28px;color:var(--gray);line-height:1.5;margin-bottom:32px;">
+        Weryfikacja emailem.<br>
+        Rundy eliminacyjne.<br>
+        Głosowanie na admina.
+      </p>
+      <p style="font-size:24px;color:var(--dim);">
+        Byłem z siebie dumny.
+      </p>
+    </div>
+
+    <!-- Right: screenshots -->
+    <div style="flex:1;display:flex;gap:24px;min-height:0;">
+      <img src="assets/voting-main.png" alt="Aplikacja głosowania — główny ekran"
+           style="flex:1;object-fit:contain;max-height:840px;border:1px solid rgba(250,251,253,0.1);"
+           onerror="this.outerHTML='<div class=\'ph\' style=\'flex:1;height:840px;\'>🗳️<br><code>assets/voting-main.png</code><br><small>Wstaw screenshot aplikacji</small></div>'">
+      <img src="assets/voting-results.png" alt="Aplikacja głosowania — wyniki"
+           style="flex:1;object-fit:contain;max-height:840px;border:1px solid rgba(250,251,253,0.1);"
+           onerror="this.outerHTML='<div class=\'ph\' style=\'flex:1;height:840px;\'>📊<br><code>assets/voting-results.png</code><br><small>Wstaw screenshot wyników</small></div>'">
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SLAJD 8 — REVEAL CZATU (sekwencja z finałowym overlay)
+============================================================ -->
+<section class="content-slide">
+  <style>
+    /* Animacje dla slajdu 7 */
+    @keyframes fade-scale-in {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes blur-in {
+      0% { backdrop-filter: blur(0px); background: rgba(20,19,19,0); }
+      100% { backdrop-filter: blur(8px); background: rgba(20,19,19,0.85); }
+    }
+    
+    .chat-screen {
+      transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    
+    .final-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      animation: blur-in 0.5s ease forwards;
+    }
+    
+    .final-overlay .final-content {
+      animation: fade-scale-in 0.6s cubic-bezier(0.25, 1, 0.5, 1) 0.3s both;
+      max-width: 900px;
+    }
+    
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      transition: all 0.5s ease;
+      position: relative;
+    }
+    
+    .screen-grid.blurred {
+      filter: blur(4px) brightness(0.4);
+      transform: scale(0.95);
+    }
+    
+    .chat-thumb {
+      border: 2px solid rgba(250,251,253,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .chat-thumb:hover {
+      border-color: var(--green);
+      transform: translateY(-4px);
+    }
+    
+    .chat-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .chat-caption {
+      font-size: 26px;
+      color: var(--green);
+      margin-top: 16px;
+      text-align: center;
+      font-style: italic;
+      line-height: 1.3;
+    }
+    
+    /* Tło z dodatkowymi screenami */
+    .bg-screens {
+      position: absolute;
+      bottom: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 16px;
+      opacity: 0.25;
+      filter: blur(2px) grayscale(60%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    .bg-screen-thumb {
+      width: 180px;
+      border: 1px solid rgba(250,251,253,0.2);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    
+    .bg-screen-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
+
+  <div class="content" style="display:flex;flex-direction:column;gap:20px;">
+
+    <div style="margin-bottom:8px;">
+      <h2 style="font-size:52px;font-weight:400;color:var(--white);">Odpaliłem. Chłopaki zagłosowali.</h2>
+      <p style="font-size:26px;color:var(--gray);margin-top:10px;">I zaraz zaczęły spływać wiadomości...</p>
+    </div>
+
+    <!-- Sekwencja screenów -->
+    <div class="screen-grid" id="screenGrid">
+      
+      <!-- Screen 2 - "kontrola nad apką" -->
+      <div class="fragment chat-screen" data-fragment-index="1">
+        <div class="chat-thumb">
+          <img src="assets/Screen_2.jpg" alt="Reakcja 1 - kontrola nad apką">
+        </div>
+        <p class="chat-caption fragment" data-fragment-index="1">„Czy ktoś ma kontrolę nad tą apką?"</p>
+      </div>
+
+      <!-- Screen 5 - "nie mogę na siebie zagłosować" (ZAMIAST Screen_3) -->
+      <div class="fragment chat-screen" data-fragment-index="3">
+        <div class="chat-thumb">
+          <img src="assets/Screen_5.jpg" alt="Reakcja 2 - błąd głosowania">
+        </div>
+        <p class="chat-caption fragment" data-fragment-index="3">„Nie mogę na siebie zagłosować"</p>
+      </div>
+
+      <!-- Screen 4 - "fałszowanie" -->
+      <div class="fragment chat-screen" data-fragment-index="5">
+        <div class="chat-thumb">
+          <img src="assets/Screen_4.jpg" alt="Reakcja 3 - fałszowanie">
+        </div>
+        <p class="chat-caption fragment" data-fragment-index="5">„chyba można fałszować wybory"</p>
+      </div>
+
+      <!-- Tło: dodatkowe screeny które były -->
+      <div class="bg-screens fragment" data-fragment-index="6">
+        <div class="bg-screen-thumb">
+          <img src="assets/Screen_3.jpg" alt="Tymek na szafot">
+        </div>
+        <div class="bg-screen-thumb">
+          <img src="assets/Screen_6.jpg" alt="Trybunał">
+        </div>
+      </div>
+      
+      <!-- Podpis pod tłem -->
+      <div class="fragment" data-fragment-index="6" style="position:absolute;bottom:-110px;left:50%;transform:translateX(-50%);text-align:center;z-index:1;">
+        <p style="font-size:20px;color:var(--dim);font-style:italic;">...i to jeszcze nie wszystko</p>
+      </div>
+
+    </div>
+
+    <!-- Punchline -->
+    <div class="fragment insight-box" data-fragment-index="7" style="margin-top:60px;">
+      <em>"To był mój najgorszy code review w życiu. Od ludzi, którzy nie wiedzą czym jest code review."</em>
+    </div>
+
+    <!-- FINAŁ - Screen_top jako overlay -->
+    <div class="fragment final-overlay" data-fragment-index="8" onclick="this.style.display='none'">
+      <div class="final-content" style="text-align:center;">
+        <div style="font-size:28px;color:var(--green);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:24px;">
+          🏆 Najlepszy komentarz
+        </div>
+        <div style="border:3px solid var(--green);border-radius:16px;padding:40px;background:rgba(20,19,19,0.9);box-shadow:0 0 60px rgba(61,255,208,0.3);">
+          <img src="assets/Screen_top.jpg" alt="Polska 2050" style="max-width:600px;width:100%;border-radius:8px;margin-bottom:24px;">
+          <p style="font-size:36px;color:var(--white);font-weight:600;line-height:1.4;">
+            „<span style="color:var(--green);">Polska 2050</span> lepiej wybory organizowała"
+          </p>
+        </div>
+        <p style="font-size:20px;color:var(--dim);margin-top:24px;">Kliknij gdziekolwiek, aby zamknąć</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Blur background grid when final overlay appears
+    Reveal.addEventListener('fragmentshown', function(e) {
+      if (e.fragment.getAttribute('data-fragment-index') === '8') {
+        document.getElementById('screenGrid').classList.add('blurred');
+      }
+    });
+    Reveal.addEventListener('fragmenthidden', function(e) {
+      if (e.fragment.getAttribute('data-fragment-index') === '8') {
+        document.getElementById('screenGrid').classList.remove('blurred');
+      }
+    });
+  </script>
+</section>
+
+
+<!-- ============================================================
+     SLAJD 9 — MECHANIKA > FRONTEND
+============================================================ -->
+<section class="content-slide">
+  <div class="content" style="display:flex;align-items:center;gap:100px;">
+
+    <!-- Left: statement -->
+    <div style="flex-shrink:0;width:600px;">
+      <div class="label-tag" style="margin-bottom:44px;">Lekcja #1</div>
+      <div class="text-reveal" style="font-size:108px;font-weight:700;color:var(--white);line-height:0.95;">Frontend</div>
+      <div class="text-reveal" style="font-size:108px;font-weight:700;color:rgba(250,251,253,0.15);line-height:0.95;animation-delay:200ms;">≠</div>
+      <div class="text-reveal" style="font-size:108px;font-weight:700;color:var(--green);line-height:0.95;animation-delay:400ms;">Produkt</div>
+    </div>
+
+    <!-- Right: what went wrong -->
+    <div style="flex:1;">
+      <div style="font-size:30px;color:var(--gray);margin-bottom:28px;">Co pominąłem:</div>
+      <ul class="blist stagger-list">
+        <li class="fragment"><span class="ico red shake-once">⚠</span> Walidacja = tylko mail, zero hasła</li>
+        <li class="fragment"><span class="ico red shake-once">⚠</span> Poprawki resetowały się po każdej rundzie</li>
+        <li class="fragment"><span class="ico red shake-once">⚠</span> Nieparzysta liczba głosów → crash</li>
+        <li class="fragment"><span class="ico red shake-once">⚠</span> Zero testów end-to-end</li>
+      </ul>
+
+      <div class="insight-box fragment" style="margin-top:44px;">
+        Zanim zaczniesz promptować UI —<br>
+        <strong>napisz zasady działania jak do gry planszowej.</strong>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SLAJD 10 — AI SLOP
+============================================================ -->
+<section class="content-slide">
+  <div class="content" style="display:flex;flex-direction:column;">
+
+    <div style="margin-bottom:44px;">
+      <div class="label-tag" style="margin-bottom:24px;">Lekcja #2</div>
+      <h2 style="font-size:60px;font-weight:400;color:var(--white);line-height:1.1;">
+        Każdy chce żeby wyglądało jak produkt,<br>nie jak <span class="dim">AI slop</span>.
+      </h2>
+    </div>
+
+    <div style="display:flex;gap:36px;flex:1;">
+
+      <!-- Before -->
+      <div class="cpanel slide-in-left">
+        <div class="cpanel-label red">✗ Default AI output</div>
+        <div class="cpanel-body" style="flex-direction:column;gap:16px;text-align:center;">
+          <div style="font-size:80px;">🤢</div>
+          <div style="font-size:28px;color:var(--gray);">"Make it look good"</div>
+          <div style="font-size:22px;color:var(--dim);">Bootstrap + niebieski przycisk + Arial</div>
+        </div>
+      </div>
+
+      <!-- After -->
+      <div class="cpanel ok slide-in-right success-glow">
+        <div class="cpanel-label">✓ Po dobrym prompcie</div>
+        <div class="cpanel-body" style="flex-direction:column;gap:20px;text-align:center;">
+          <div style="font-size:80px;">✨</div>
+          <div style="font-size:28px;color:var(--white);line-height:1.5;">
+            "Ref: Linear.app, dark mode,<br>
+            DM Sans, <code class="mono" style="color:var(--green);">#141313</code>, zielony akcent"
+          </div>
+          <div style="font-size:24px;color:var(--green);margin-top:8px;">
+            Pokaż AI screenshoty — nie opisuj słowami
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SLAJD 11 — TOP 5 ZASOBÓW (5 kliknięć)
+============================================================ -->
+<section class="content-slide">
+  <div class="content" style="display:flex;gap:80px;align-items:flex-start;">
+
+    <!-- Left: title -->
+    <div style="flex-shrink:0;width:400px;padding-top:16px;">
+      <h2 style="font-size:52px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:28px;">
+        5 zasobów które zmieniły mój workflow
+      </h2>
+      <p style="font-size:24px;color:var(--gray);line-height:1.5;">
+        Dla osób bez technicznego backgroundu
+      </p>
+    </div>
+
+    <!-- Right: list with fragments -->
+    <div style="flex:1;">
+      <ul class="rlist stagger-list">
+
+        <li class="fragment" data-fragment-index="1">
+          <span class="ri wiggle">🎨</span>
+          <div>
+            <div><span class="rname">tasteskill.dev</span></div>
+            <div class="rdesc">Znacząco poprawia wyjściowy projekt — nawet bez pomysłu wychodzi przyzwoity design</div>
+          </div>
+        </li>
+
+        <li class="fragment" data-fragment-index="2">
+          <span class="ri wiggle">🔒</span>
+          <div>
+            <div>
+              <span class="rname">VibeSec Skill</span>
+              <span class="rurl">github.com/BehiSecc/VibeSec-Skill</span>
+            </div>
+            <div class="rdesc">Analiza vibe-coded projektu pod kątem dziur w zabezpieczeniach</div>
+          </div>
+        </li>
+
+        <li class="fragment" data-fragment-index="3">
+          <span class="ri wiggle">💡</span>
+          <div>
+            <div><span class="rname">netfolio.io / Mobbin</span></div>
+            <div class="rdesc">Inspiracje UX — pokazuj AI screenshoty, nie opisuj słowami</div>
+          </div>
+        </li>
+
+        <li class="fragment" data-fragment-index="4">
+          <span class="ri wiggle">🏗️</span>
+          <div>
+            <div><span class="rname">Lovable / Replit / Base44</span></div>
+            <div class="rdesc">Logowanie, płatności, baza danych → używaj platform z tym wbudowanym bezpiecznie</div>
+          </div>
+        </li>
+
+        <li class="fragment" data-fragment-index="5">
+          <span class="ri wiggle">🐙</span>
+          <div>
+            <div><span class="rname">GitHub / Twitter / Reddit</span></div>
+            <div class="rdesc">Cała aktualna wiedza jest tam za darmo — obserwuj, szukaj, steal like an artist</div>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SLAJD 12 — ZAMKNIĘCIE
+============================================================ -->
+<section>
+
+  <!-- Left: photo with overlay -->
+  <div class="title-left photo-slide-in" style="background:#1a2630;">
+    <img src="assets/jakub-photo.png" alt="Jakub Bednarz"
+         style="opacity:0.65;"
+         onerror="this.style.display='none'">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg, rgba(61,255,208,0.08) 0%, transparent 60%);pointer-events:none;"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top, rgba(20,19,19,0.7), transparent);pointer-events:none;"></div>
+  </div>
+
+  <!-- Right: content -->
+  <div class="title-right">
+
+    <!-- Top: AIPH logo -->
+    <div class="title-entrance title-entrance-delay-1" style="position:absolute;top:60px;right:80px;text-align:right;display:flex;align-items:center;gap:12px;justify-content:flex-end;">
+      <svg width="32" height="32"><use href="#ph"/></svg>
+      <div class="aiph-text" style="font-size:20px;">AI_Product<br>Heroes</div>
+    </div>
+
+    <!-- CTA -->
+    <div class="title-entrance title-entrance-delay-1" style="max-width:960px;margin-top:20px;">
+      <div style="font-size:22px;color:var(--green);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:36px;">
+        Wniosek
+      </div>
+
+      <h1 style="font-size:60px;font-weight:400;color:var(--white);line-height:1.1;margin-bottom:48px;letter-spacing:0.005em;">
+        Buduj. Testuj.<br>
+        <span class="gray" style="font-size:48px;">
+          Najlepiej na znajomych —<br>i tak ci powiedzą prawdę.
+        </span>
+      </h1>
+
+      <!-- Contact -->
+      <div class="title-entrance title-entrance-delay-3" style="display:flex;align-items:center;gap:52px;">
+
+        <div>
+          <div style="font-size:38px;font-weight:600;color:var(--white);margin-bottom:10px;">
+            Jakub Bednarz
+          </div>
+          <div style="font-size:24px;color:var(--gray);line-height:1.8;">
+            linkedin.com/in/jakubbednarz
+          </div>
+        </div>
+
+        <!-- QR code -->
+        <div class="qr-container qr-pulse">
+          <img src="assets/QR-linkedin.jpeg" alt="QR LinkedIn"
+               style="width:280px;height:280px;border:2px solid rgba(250,251,253,0.2);border-radius:8px;display:block;"
+               onerror="this.outerHTML='<div class=\'ph\' style=\'width:280px;height:280px;\'>QR<br><small>assets/<br>qr-linkedin.png</small></div>'">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom: BRAVE badge -->
+    <div class="title-entrance title-entrance-delay-4" style="position:absolute;bottom:60px;left:80px;">
+      <div class="brave-badge"><div class="b1">BRAVE</div><div class="b2">AI Community</div></div>
+    </div>
+
+  </div>
+</section>
+
+
+</div><!-- .slides -->
+</div><!-- .reveal -->
+
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+// Inject header into every .content-slide section
+const PRESENTATION_TITLE = "Jak stracić przyjaciół i zaoszczędzić 35 000 PLN";
+
+const HEADER_HTML = `
+<div class="slide-header">
+  <div class="brave-badge"><div class="b1">BRAVE</div><div class="b2">AI Community</div></div>
+  <div class="sub">${PRESENTATION_TITLE}</div>
+  <div class="aiph">
+    <svg width="38" height="38"><use href="#ph"/></svg>
+    <div class="aiph-text">AI_Product<br>Heroes</div>
+  </div>
+</div>`;
+
+document.querySelectorAll('section.content-slide').forEach(s => {
+  s.insertAdjacentHTML('afterbegin', HEADER_HTML);
+});
+
+Reveal.initialize({
+  width:  1920,
+  height: 1080,
+  margin: 0,
+  minScale: 0.05,
+  maxScale: 3.0,
+  controls: true,
+  controlsLayout: 'bottom-right',
+  progress: true,
+  slideNumber: 'c/t',
+  center: false,
+  hash: true,
+  transition: 'none',
+  transitionSpeed: 'fast',
+  backgroundTransition: 'none',
+  fragments: true,
+  fragmentInURL: false,
+  autoPlayMedia: false,
+  preloadIframes: false,
+});
+
+// Keyboard: spacebar = next
+Reveal.configure({
+  keyboard: {
+    32: () => Reveal.next(),
+  }
+});
+</script>
+
+</body>
+</html>
